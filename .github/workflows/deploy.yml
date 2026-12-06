@@ -24,6 +24,12 @@ jobs:
       - uses: shivammathur/setup-php@v2
         with:
           php-version: "8.1"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Installa le dipendenze
+        run: npm ci
       - name: Esegui i controlli
         run: bash scripts/check.sh
 
@@ -35,6 +41,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Genera il CSS di Tailwind
+        run: npm ci && npm run build
       - name: Prepara la chiave SSH
         run: |
           mkdir -p ~/.ssh
@@ -47,5 +59,6 @@ jobs:
             ${{ inputs.prova && '--dry-run' || '' }} \
             --exclude='.git*' --exclude='.claude' \
             --exclude='scripts' --exclude='docs' --exclude='*.md' \
+            --exclude='node_modules' --exclude='src' --exclude='package*.json' \
             -e "ssh -i ~/.ssh/deploy_key -p ${{ secrets.SSH_PORT }}" \
             ./ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.REMOTE_PATH }}

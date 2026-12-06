@@ -5,12 +5,15 @@
       "Bash(git commit *)",
       "Bash(git switch *)",
       "Bash(bash scripts/check.sh)",
+      "Bash(npm run build)",
+      "Bash(npm run dev)",
       "Bash(gh run list *)",
       "Bash(gh run view *)",
       "Bash(gh pr view *)"
     ],
     "ask": [
       "Bash(git push *)",
+      "Bash(npm install *)",
       "Bash(gh pr create *)",
       "Bash(gh pr merge *)"
     ],

@@ -17,4 +17,7 @@ if grep -rInE "(password|secret|api_key)[[:space:]]*[:=]" --include="*.php" . ; 
   exit 1
 fi
 
+echo "→ Build del CSS con Tailwind"
+npm run --silent build
+
 echo "✓ Tutto in ordine"

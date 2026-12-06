@@ -6,8 +6,8 @@
  * Description: Titolo, sottotitolo e pulsante su fondo azzurro chiaro.
  */
 ?>
-<!-- wp:group {"align":"full","backgroundColor":"chiaro","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull has-chiaro-background-color has-background">
+<!-- wp:group {"align":"full","backgroundColor":"chiaro","className":"py-16","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull py-16 has-chiaro-background-color has-background">
   <!-- wp:heading {"level":1,"fontSize":"titolo"} -->
   <h1 class="wp-block-heading has-titolo-font-size">Il titolo della pagina</h1>
   <!-- /wp:heading -->

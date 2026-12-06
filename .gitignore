@@ -6,6 +6,9 @@
 node_modules/
 vendor/
 
+# CSS generato da Tailwind (lo ricrea npm run build)
+assets/css/
+
 # Mai su GitHub
 .env
 *.log

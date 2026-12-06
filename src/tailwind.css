@@ -1,0 +1,23 @@
+/* Tailwind CSS v4 per un tema a blocchi WordPress.
+   Niente preflight: gli stili di base li gestiscono WordPress e theme.json. */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) important;
+
+/* Dove cercare le classi usate dal tema */
+@source "../templates";
+@source "../parts";
+@source "../patterns";
+@source "../functions.php";
+
+/* Colori e font arrivano da theme.json: nessun colore di default di Tailwind */
+@theme {
+  --color-*: initial;
+  --color-primario: var(--wp--preset--color--primario);
+  --color-testo: var(--wp--preset--color--testo);
+  --color-chiaro: var(--wp--preset--color--chiaro);
+  --color-sfondo: var(--wp--preset--color--sfondo);
+  --font-*: initial;
+  --font-sans: var(--wp--preset--font-family--sans);
+  --font-serif: var(--wp--preset--font-family--serif);
+}
