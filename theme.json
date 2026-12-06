@@ -28,9 +28,11 @@
         { "slug": "titolo", "size": "2.5rem", "name": "Titolo" }
       ]
     },
-    "layout": { "contentSize": "720px", "wideSize": "1200px" }
+    "layout": { "contentSize": "720px", "wideSize": "1200px" },
+    "useRootPaddingAwareAlignments": true
   },
   "styles": {
+    "spacing": { "padding": { "left": "1.5rem", "right": "1.5rem" } },
     "color": {
       "background": "var(--wp--preset--color--sfondo)",
       "text": "var(--wp--preset--color--testo)"
