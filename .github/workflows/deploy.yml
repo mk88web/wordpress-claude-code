@@ -1,0 +1,49 @@
+name: Controlla e pubblica il tema
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      prova:
+        description: "Prova senza scrivere sul server (dry run)"
+        type: boolean
+        default: true
+
+concurrency:
+  group: deploy-mio-tema
+  cancel-in-progress: false
+
+jobs:
+  controlli:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.1"
+      - name: Esegui i controlli
+        run: bash scripts/check.sh
+
+  deploy:
+    needs: controlli
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Prepara la chiave SSH
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_KEY }}" > ~/.ssh/deploy_key
+          printf '%s\n' "${{ secrets.SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key
+      - name: Copia il tema sul server
+        run: |
+          rsync -az --delete --itemize-changes \
+            ${{ inputs.prova && '--dry-run' || '' }} \
+            --exclude='.git*' --exclude='.claude' \
+            --exclude='scripts' --exclude='docs' --exclude='*.md' \
+            -e "ssh -i ~/.ssh/deploy_key -p ${{ secrets.SSH_PORT }}" \
+            ./ ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.REMOTE_PATH }}

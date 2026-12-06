@@ -1,0 +1,12 @@
+# Sistema ed editor
+.DS_Store
+.vscode/
+
+# Dipendenze (si reinstallano)
+node_modules/
+vendor/
+
+# Mai su GitHub
+.env
+*.log
+.claude/settings.local.json
