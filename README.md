@@ -9,10 +9,13 @@ Questo repository accompagna la guida gratuita **[Sviluppare e aggiornare WordPr
 ```text
 ├── style.css                    carta d'identità del tema (Version)
 ├── theme.json                   palette e font chiusi: il cliente sceglie dentro il brand
-├── functions.php                carica style.css anche sul sito
+├── functions.php                carica style.css e Tailwind, funzione per le icone
+├── src/tailwind.css             Tailwind CSS v4 con i colori di theme.json
+├── assets/icons/                icone Lucide in SVG
+├── package.json                 Tailwind e Lucide (npm run build)
 ├── templates/                   index, page, single
 ├── parts/                       header e footer
-├── patterns/hero.php            un pattern di esempio
+├── patterns/                    hero e tre vantaggi con icone
 ├── CHANGELOG.md                 cosa cambia a ogni versione
 ├── CLAUDE.md                    le regole del progetto per Claude Code
 ├── .claude/settings.json        permessi (allow, ask, deny) e hook
@@ -24,7 +27,7 @@ Questo repository accompagna la guida gratuita **[Sviluppare e aggiornare WordPr
 ## Come usarlo
 
 1. Clicca **Use this template** e crea il tuo repository (privato, se è il tema di un cliente).
-2. Clonalo dentro `wp-content/themes/` del tuo WordPress locale e rinomina `mio-tema` nei file con il nome del tuo progetto.
+2. Clonalo dentro `wp-content/themes/` del tuo WordPress locale, esegui `npm install` e `npm run build` per generare il CSS, poi rinomina `mio-tema` nei file con il nome del tuo progetto.
 3. Apri Claude Code nella cartella e dagli il primo prompt:
 
 > Leggi CLAUDE.md e i file di questo tema. Verifica quali strumenti ho installato (git, gh, php, jq) e aiutami a personalizzare palette, font e nome del tema. Procediamo una fase alla volta e fermati prima di qualsiasi operazione che pubblica o cancella file.
@@ -33,9 +36,15 @@ Questo repository accompagna la guida gratuita **[Sviluppare e aggiornare WordPr
 
 ## Requisiti
 
-WordPress 6.6 o successivo, PHP 8.1 o successivo, Git, [GitHub CLI](https://cli.github.com/), PHP e `jq` da terminale, [Claude Code](https://code.claude.com/) (piano Claude Pro, Max, Ultra, Team, Enterprise o account Console).
+WordPress 6.6 o successivo, PHP 8.1 o successivo, Node.js 20 o successivo, Git, [GitHub CLI](https://cli.github.com/), PHP e `jq` da terminale, [Claude Code](https://code.claude.com/) (piano Claude Pro, Max, Ultra, Team, Enterprise o account Console).
 
 Se l'hosting non ha l'accesso SSH, la guida spiega la variante del workflow con FTPS.
+
+## Tailwind e icone
+
+Il tema usa [Tailwind CSS v4](https://tailwindcss.com/) senza il reset di base, così gli stili dei blocchi restano quelli di WordPress. Le classi usano solo i colori e i font di `theme.json` (`text-primario`, `bg-chiaro`, `font-serif`). Il CSS generato non va su GitHub: lo crea `npm run build`, che gira anche nei controlli e nel workflow prima del deploy.
+
+Le icone sono di [Lucide](https://lucide.dev/), licenza ISC. Per aggiungerne una copia il file da `node_modules/lucide-static/icons/` in `assets/icons/` e inseriscila con `mio_tema_icona( 'nome' )`.
 
 ## Licenza
 
