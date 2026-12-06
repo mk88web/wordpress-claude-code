@@ -29,7 +29,9 @@ jobs:
 
   deploy:
     needs: controlli
-    if: github.event_name != 'pull_request'
+    # La seconda condizione evita il deploy nel repository modello, che non ha un server:
+    # nel tuo repository creato con "Use this template" il deploy parte normalmente.
+    if: github.event_name != 'pull_request' && github.repository != 'mk88web/wordpress-claude-code'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
